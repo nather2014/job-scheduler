@@ -70,3 +70,11 @@ public class Main {
 
     }
 }
+
+enum  JobStatus {
+    QUEUED,
+    RUNNING,
+    COMPLETED,
+    FAILED,
+    CANCELLED
+}
