@@ -1,3 +1,5 @@
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
@@ -29,6 +31,21 @@ public class Main {
             executorService.shutdown();
         }
 
+
+        public JobStatus getJobStatus(String jobId) {
+            Future<?> future = jobFutures.get(jobId);
+            if (future == null) {
+                return null; // Job not found
+            }
+            if (future.isCancelled()) {
+                return JobStatus.CANCELLED;
+            } else if (future.isDone()) {
+                return JobStatus.COMPLETED;
+            } else {
+                return JobStatus.RUNNING; // Assuming it's running if not done or cancelled
+            }
+        }
+        
         public boolean cancel(String jobId) {
             Future<?> future = jobFutures.get(jobId);
             if (future != null) {
